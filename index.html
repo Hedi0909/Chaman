@@ -34,12 +34,12 @@
       max-width: 460px;
     }
 
-    /* زەرفی یەکەم */
+    /* زەرفی یەکەم - سادە و شاهانە */
     .envelope-card {
       background: linear-gradient(160deg, #5d0e1c, #29050c);
       border: 2px solid var(--gold);
       border-radius: 28px;
-      padding: 40px 24px 32px;
+      padding: 48px 24px 36px;
       text-align: center;
       box-shadow: 0 22px 60px rgba(0, 0, 0, 0.72), inset 0 0 0 6px rgba(230, 195, 92, 0.14);
       position: relative;
@@ -51,55 +51,34 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 82px;
+      height: 85px;
       background: linear-gradient(180deg, rgba(230, 195, 92, 0.22), rgba(230, 195, 92, 0.03));
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       border-bottom: 1px solid rgba(230, 195, 92, 0.35);
       pointer-events: none;
     }
 
-    .wax-seal {
-      width: 96px;
-      height: 96px;
-      margin: 24px auto 18px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #fff3c4, #c9962c 68%, #6b4909 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Noto Naskh Arabic', serif;
-      font-size: 2.5rem;
-      font-weight: 700;
-      color: #36060e;
-      border: 2.5px solid #fff8dc;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), 0 0 28px rgba(230, 195, 92, 0.45);
-    }
-
-    .env-tag {
-      display: inline-block;
-      font-size: 0.85rem;
+    .env-icon {
+      font-size: 2.2rem;
+      margin: 18px auto 14px;
       color: var(--gold-light);
-      background: rgba(230, 195, 92, 0.14);
-      border: 1px solid rgba(230, 195, 92, 0.45);
-      padding: 5px 16px;
-      border-radius: 50px;
-      margin-bottom: 14px;
     }
 
     .env-title {
       font-family: 'Noto Naskh Arabic', serif;
-      font-size: 1.95rem;
+      font-size: 2rem;
       font-weight: 700;
       color: var(--gold-light);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .env-text {
       font-family: 'Noto Naskh Arabic', serif;
-      font-size: 1.14rem;
-      line-height: 2.05;
+      font-size: 1.12rem;
+      line-height: 1.9;
       color: var(--cream);
-      margin-bottom: 26px;
+      opacity: 0.92;
+      margin-bottom: 30px;
     }
 
     /* کارتە سەرەکییەکە */
@@ -173,14 +152,17 @@
       border-top: 1px solid rgba(230, 195, 92, 0.42);
       border-bottom: 1px solid rgba(230, 195, 92, 0.42);
       padding: 12px;
-      margin: 16px 0 22px;
+      margin: 16px 0 20px;
       font-size: 0.98rem;
       font-weight: 700;
       color: var(--gold-light);
     }
 
     .btn {
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       width: 100%;
       padding: 14px 18px;
       border-radius: 14px;
@@ -205,6 +187,33 @@
       border: 1.5px solid var(--gold);
     }
 
+    /* دوگمەی میوزیکی خەنەبەندان */
+    .btn-music {
+      background: linear-gradient(135deg, rgba(230, 195, 92, 0.22), rgba(104, 16, 32, 0.65));
+      color: var(--gold-light);
+      border: 1.5px solid var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .btn-music.playing {
+      background: linear-gradient(135deg, #f8e08d, #d1a234);
+      color: #29050a;
+    }
+
+    .music-icon {
+      display: inline-block;
+      font-size: 1.15rem;
+    }
+
+    .btn-music.playing .music-icon {
+      animation: pulse 0.9s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.25); }
+    }
+
     .footer-note {
       margin-top: 14px;
       font-size: 0.88rem;
@@ -224,24 +233,37 @@
       font-weight: 700;
       display: none;
       z-index: 100;
+      white-space: nowrap;
+    }
+
+    /* پڵەیەری شاراوەی یوتیوب */
+    #yt-box {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+      overflow: hidden;
+      bottom: 0;
+      right: 0;
     }
   </style>
 </head>
 <body>
 
+  <div id="yt-box"><div id="yt-player"></div></div>
+
   <div class="wrapper">
-    <!-- ڕووکاری یەکەم: زەرفی بانگهێشتنامە -->
+    <!-- ڕووکاری یەکەم: زەرفی سادە -->
     <div class="envelope-card" id="envelope-box">
       <div class="envelope-flap"></div>
-      <div class="wax-seal">چ</div>
-      <div class="env-tag">زەرفی بانگهێشتنامەی تایبەت</div>
+      <div class="env-icon">❖</div>
       <div class="env-title">شەوی خەنەبەندانی چیمەن</div>
       <div class="env-text">
-        بۆنی خەنە و ڕەنگی سوور، شەوێکی پڕ لە نەغمە و شادی دەکاتەوە...<br>
-        ئەم زەرفە بە خۆشەویستییەوە بۆ ئێوە مۆر کراوە؛ بیکەنەوە و پێکەوە شاد بین.
+        بە خۆشحاڵییەوە بانگهێشت کراون بۆ ئەم شەوە تایبەتە
       </div>
-      <button type="button" class="btn btn-gold" onclick="document.getElementById('envelope-box').style.display='none'; document.getElementById('invitation-box').style.display='block';">
-        💌 کردنەوەی زەرف و بانگهێشتنامە
+      <button type="button" class="btn btn-gold" onclick="openEnvelope()">
+        💌 کردنەوەی بانگهێشتنامە
       </button>
     </div>
 
@@ -258,6 +280,12 @@
         دڵخۆش دەبین بە بەشداربوونتان لەم یادگارییە هەمیشەییەدا.
       </p>
 
+      <!-- دوگمەی میوزیکی ناو پەڕەکە -->
+      <button type="button" class="btn btn-music" id="music-btn" onclick="toggleSong()">
+        <span class="music-icon">🎵</span>
+        <span id="music-label">خەنەبەندان</span>
+      </button>
+
       <div class="details-box">
         <div class="detail-item"><span class="detail-label">📅 ڕۆژ:</span> یەکشەممە</div>
         <div class="detail-item"><span class="detail-label">⏰ کاتژمێر:</span> 6:00ی ئێوارە</div>
@@ -270,10 +298,6 @@
 
       <a class="btn btn-gold" href="https://www.google.com/maps?q=34.6422123,45.3470943" target="_blank" rel="noopener noreferrer">
         📍 کردنەوەی لۆکەیشن لەسەر نەخشە
-      </a>
-
-      <a class="btn btn-outline" href="https://youtu.be/ZXFz2edKdVo?si=SkfxPzBNxFAD8EAl&t=85" target="_blank" rel="noopener noreferrer">
-        🎵 گۆرانی ئاهەنگ لە یوتیوب (لە 1:25 تا 2:10)
       </a>
 
       <button type="button" class="btn btn-outline" onclick="showMsg('زۆر سوپاس! بە خۆشحاڵییەوە چاوەڕێتانین ✨')">
@@ -291,6 +315,11 @@
   <div id="toast"></div>
 
   <script>
+    function openEnvelope() {
+      document.getElementById('envelope-box').style.display = 'none';
+      document.getElementById('invitation-box').style.display = 'block';
+    }
+
     function showMsg(m) {
       var t = document.getElementById('toast');
       t.textContent = m;
@@ -305,8 +334,7 @@
         "کاتژمێر: 6:00ی ئێوارە\n" +
         "شوێن: ماڵی بووکەخان\n" +
         "تێبینی: تکایە بە جلی هیندی یاخود کوردییەوە وەرن\n" +
-        "لۆکەیشن:\nhttps://www.google.com/maps?q=34.6422123,45.3470943\n" +
-        "گۆرانی (1:25 - 2:10):\nhttps://youtu.be/ZXFz2edKdVo?si=SkfxPzBNxFAD8EAl&t=85";
+        "لۆکەیشن:\nhttps://www.google.com/maps?q=34.6422123,45.3470943";
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(txt).then(function () {
@@ -328,6 +356,75 @@
       document.body.removeChild(ta);
       showMsg('زانیارییەکان کۆپی کران! 📋');
     }
+
+    // ---------- میوزیکی ناو پەڕەکە (لە 1:25 تا 2:10) ----------
+    var ytPlayer = null;
+    var ytReady = false;
+    var songPlaying = false;
+    var loopTimer = null;
+    var START_SEC = 85;
+    var END_SEC = 130;
+
+    var ytScript = document.createElement('script');
+    ytScript.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(ytScript);
+
+    window.onYouTubeIframeAPIReady = function () {
+      ytPlayer = new YT.Player('yt-player', {
+        height: '1',
+        width: '1',
+        videoId: 'ZXFz2edKdVo',
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          start: START_SEC,
+          end: END_SEC,
+          playsinline: 1,
+          rel: 0
+        },
+        events: {
+          onReady: function () {
+            ytReady = true;
+          },
+          onStateChange: function (e) {
+            if (e.data === YT.PlayerState.ENDED && songPlaying) {
+              ytPlayer.seekTo(START_SEC, true);
+              ytPlayer.playVideo();
+            }
+          }
+        }
+      });
+    };
+
+    function toggleSong() {
+      var btn = document.getElementById('music-btn');
+      var label = document.getElementById('music-label');
+
+      if (!ytReady || !ytPlayer) {
+        showMsg('گۆرانییەکە لە بارکردندایە، چرکەیەک دواتر داگرەوە...');
+        return;
+      }
+
+      if (songPlaying) {
+        ytPlayer.pauseVideo();
+        songPlaying = false;
+        btn.classList.remove('playing');
+        label.textContent = 'خەنەبەندان';
+      } else {
+        ytPlayer.seekTo(START_SEC, true);
+        ytPlayer.playVideo();
+        songPlaying = true;
+        btn.classList.add('playing');
+        label.textContent = 'خەنەبەندان (لێدەدرێت)';
+
+        if (loopTimer) clearInterval(loopTimer);
+        loopTimer = setInterval(function () {
+          if (songPlaying && ytPlayer.getCurrentTime && ytPlayer.getCurrentTime() >= END_SEC) {
+            ytPlayer.seekTo(START_SEC, true);
+          }
+        }, 600);
+      }
+    }
   </script>
 </body>
-</html> 
+</html>
