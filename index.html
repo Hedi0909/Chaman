@@ -4,19 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>خەنەبەندانی چیمەن</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-deep: #1a0307;
-      --bg-burgundy: #460914;
-      --bg-henna: #6b1120;
       --gold: #e6c35c;
       --gold-light: #fff0b8;
-      --gold-dark: #9e7419;
       --cream: #fff8eb;
-      --text-soft: #f5dfc4;
     }
 
     * {
@@ -27,469 +20,247 @@
 
     body {
       font-family: 'Vazirmatn', 'Noto Naskh Arabic', Tahoma, sans-serif;
-      background: radial-gradient(circle at top center, #5e0e1d 0%, #2a050b 55%, #120205 100%);
+      background: radial-gradient(circle at top, #5e0e1d 0%, #2a050b 55%, #120205 100%);
       color: var(--cream);
       min-height: 100vh;
-      overflow-x: hidden;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 20px 14px;
-      position: relative;
-    }
-
-    /* Floating particles canvas */
-    #particles {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    /* Rotating decorative henna mandala background */
-    .mandala-bg {
-      position: fixed;
-      width: 560px;
-      height: 560px;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      opacity: 0.09;
-      pointer-events: none;
-      z-index: 0;
-      animation: spinSlow 70s linear infinite;
-    }
-
-    @keyframes spinSlow {
-      from { transform: translate(-50%, -50%) rotate(0deg); }
-      to { transform: translate(-50%, -50%) rotate(360deg); }
+      padding: 18px 12px;
     }
 
     .wrapper {
+      width: 100%;
+      max-width: 460px;
       position: relative;
       z-index: 2;
-      width: 100%;
-      max-width: 470px;
     }
 
-    /* Luxury Card Style */
     .card {
-      background: linear-gradient(165deg, rgba(82, 12, 23, 0.96), rgba(38, 6, 11, 0.98));
+      background: linear-gradient(165deg, #520c17, #26060b);
       border: 2px solid var(--gold);
-      border-radius: 30px;
-      padding: 38px 26px;
+      border-radius: 26px;
+      padding: 36px 24px;
       text-align: center;
-      box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.7),
-        inset 0 0 0 6px rgba(230, 195, 92, 0.12),
-        inset 0 0 45px rgba(230, 195, 92, 0.09);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.7), inset 0 0 0 5px rgba(230, 195, 92, 0.14);
       position: relative;
-      overflow: hidden;
-      transition: transform 0.5s ease, opacity 0.5s ease;
-    }
-
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: 11px;
-      border: 1px solid rgba(230, 195, 92, 0.35);
-      border-radius: 22px;
-      pointer-events: none;
-    }
-
-    /* Corner Ornaments */
-    .corner {
-      position: absolute;
-      width: 28px;
-      height: 28px;
-      border-color: var(--gold);
-      border-style: solid;
-      pointer-events: none;
-      opacity: 0.75;
-    }
-    .corner.tl { top: 18px; right: 18px; border-width: 2px 2px 0 0; border-top-right-radius: 10px; }
-    .corner.tr { top: 18px; left: 18px; border-width: 2px 0 0 2px; border-top-left-radius: 10px; }
-    .corner.bl { bottom: 18px; right: 18px; border-width: 0 2px 2px 0; border-bottom-right-radius: 10px; }
-    .corner.br { bottom: 18px; left: 18px; border-width: 0 0 2px 2px; border-bottom-left-radius: 10px; }
-
-    /* Opening Cover Screen */
-    #cover-screen {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
-      padding: 46px 28px;
     }
 
     .cover-badge {
+      display: inline-block;
       font-size: 0.85rem;
-      letter-spacing: 0.5px;
       color: var(--gold-light);
-      background: rgba(230, 195, 92, 0.12);
-      border: 1px solid rgba(230, 195, 92, 0.4);
-      padding: 6px 18px;
+      background: rgba(230, 195, 92, 0.14);
+      border: 1px solid rgba(230, 195, 92, 0.45);
+      padding: 5px 16px;
       border-radius: 50px;
-    }
-
-    .wax-seal-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 4px 0;
-    }
-
-    .wax-ring {
-      position: absolute;
-      width: 118px;
-      height: 118px;
-      border-radius: 50%;
-      border: 1px dashed rgba(230, 195, 92, 0.55);
-      animation: spinReverse 18s linear infinite;
-    }
-
-    @keyframes spinReverse {
-      from { transform: rotate(360deg); }
-      to { transform: rotate(0deg); }
+      margin-bottom: 18px;
     }
 
     .wax-seal {
-      width: 96px;
-      height: 96px;
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 18px;
       border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #fff0b8, #c7962c 68%, #6d4b0a 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'Noto Naskh Arabic', serif;
-      font-size: 2.5rem;
+      font-size: 2.4rem;
       font-weight: 700;
       color: #36060e;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 28px rgba(230, 195, 92, 0.4);
       border: 2px solid #fff7d6;
-      animation: pulseGlow 2.6s ease-in-out infinite;
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 20px rgba(230, 195, 92, 0.35); }
-      50% { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 42px rgba(230, 195, 92, 0.7); }
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), 0 0 25px rgba(230, 195, 92, 0.4);
     }
 
     .cover-title {
       font-family: 'Noto Naskh Arabic', serif;
       font-size: 1.85rem;
       font-weight: 700;
-      background: linear-gradient(135deg, #fff5cc, #e6c35c, #c9962b);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--gold-light);
+      margin-bottom: 14px;
     }
 
     .cover-quote {
       font-family: 'Noto Naskh Arabic', serif;
-      font-size: 1.18rem;
-      line-height: 2.05;
+      font-size: 1.15rem;
+      line-height: 2;
       color: var(--cream);
-      padding: 0 8px;
-      opacity: 0.95;
-    }
-
-    /* Main Invitation Screen */
-    #main-invitation {
-      display: none;
-      animation: fadeUp 0.8s ease forwards;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      margin-bottom: 24px;
     }
 
     .bismillah {
       font-family: 'Noto Naskh Arabic', serif;
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       color: var(--gold-light);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .subtitle {
       font-size: 0.95rem;
-      color: var(--text-soft);
+      color: #f5dfc4;
       margin-bottom: 6px;
     }
 
     .bride-name {
       font-family: 'Noto Naskh Arabic', serif;
-      font-size: 3rem;
+      font-size: 2.9rem;
       font-weight: 700;
-      background: linear-gradient(135deg, #fff6d1, #e6c35c, #c49226);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--gold);
       margin: 4px 0 12px;
-      line-height: 1.3;
     }
 
     .divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin: 12px 0 18px;
       color: var(--gold);
-      font-size: 0.95rem;
-    }
-
-    .divider::before,
-    .divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 12px 0 16px;
+      font-size: 1.1rem;
     }
 
     .poetic-text {
       font-family: 'Noto Naskh Arabic', serif;
-      font-size: 1.12rem;
-      line-height: 2.05;
-      color: var(--cream);
-      margin-bottom: 22px;
-      padding: 0 6px;
+      font-size: 1.1rem;
+      line-height: 2;
+      margin-bottom: 20px;
     }
 
     .details-box {
-      background: rgba(22, 3, 7, 0.58);
-      border: 1px solid rgba(230, 195, 92, 0.38);
-      border-radius: 20px;
-      padding: 18px 16px;
+      background: rgba(20, 3, 6, 0.6);
+      border: 1px solid rgba(230, 195, 92, 0.4);
+      border-radius: 18px;
+      padding: 16px;
       margin-bottom: 18px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .detail-item {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
       font-size: 1.02rem;
-      color: var(--cream);
     }
 
     .detail-label {
       color: var(--gold-light);
       font-weight: 700;
+      margin-left: 6px;
     }
 
     .dress-code {
-      background: linear-gradient(90deg, rgba(230, 195, 92, 0.06), rgba(230, 195, 92, 0.2), rgba(230, 195, 92, 0.06));
-      border-top: 1px solid rgba(230, 195, 92, 0.35);
-      border-bottom: 1px solid rgba(230, 195, 92, 0.35);
-      padding: 12px 14px;
+      background: rgba(230, 195, 92, 0.14);
+      border-top: 1px solid rgba(230, 195, 92, 0.4);
+      border-bottom: 1px solid rgba(230, 195, 92, 0.4);
+      padding: 12px;
       margin: 16px 0 22px;
       font-size: 0.98rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--gold-light);
-      line-height: 1.8;
     }
 
-    /* Buttons */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+      display: block;
       width: 100%;
-      padding: 14px 20px;
-      border-radius: 15px;
+      padding: 14px 18px;
+      border-radius: 14px;
       font-family: inherit;
       font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
-      transition: all 0.25s ease;
       border: none;
-      position: relative;
-      z-index: 10;
-      -webkit-tap-highlight-color: transparent;
+      margin-bottom: 10px;
+      text-align: center;
     }
 
     .btn-gold {
       background: linear-gradient(135deg, #f8e08d, #d1a234);
       color: #29050a;
-      box-shadow: 0 8px 24px rgba(209, 162, 52, 0.38);
-    }
-
-    .btn-gold:hover, .btn-gold:active {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(209, 162, 52, 0.55);
     }
 
     .btn-outline {
-      background: rgba(230, 195, 92, 0.09);
+      background: rgba(230, 195, 92, 0.1);
       color: var(--gold-light);
-      border: 1.5px solid rgba(230, 195, 92, 0.75);
+      border: 1.5px solid var(--gold);
     }
 
-    .btn-outline:hover, .btn-outline:active {
-      background: rgba(230, 195, 92, 0.22);
-      transform: translateY(-2px);
+    .footer-note {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: #f5dfc4;
+      opacity: 0.85;
     }
 
-    .actions {
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
+    #main-invitation {
+      display: none;
     }
 
-    /* Music Floating Control */
     .music-bar {
       display: none;
       position: fixed;
-      bottom: 18px;
-      left: 18px;
-      z-index: 50;
-      background: rgba(42, 6, 12, 0.94);
+      bottom: 16px;
+      left: 16px;
+      z-index: 99;
+      background: #2a060c;
       border: 1.5px solid var(--gold);
       border-radius: 50px;
       padding: 9px 16px;
       color: var(--gold-light);
       font-family: inherit;
       font-size: 0.9rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
     }
 
-    .music-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--gold);
-      display: inline-block;
-    }
-
-    .music-bar.playing .music-dot {
-      animation: blink 1s infinite alternate;
-    }
-
-    @keyframes blink {
-      from { opacity: 0.3; transform: scale(0.8); }
-      to { opacity: 1; transform: scale(1.25); }
-    }
-
-    /* Toast Notification */
     #toast {
       position: fixed;
       bottom: 24px;
       right: 50%;
-      transform: translateX(50%) translateY(80px);
-      background: linear-gradient(135deg, #f8e08d, #cca032);
+      transform: translateX(50%);
+      background: #f3d678;
       color: #29050a;
-      padding: 12px 22px;
-      border-radius: 12px;
+      padding: 10px 20px;
+      border-radius: 10px;
       font-weight: 700;
-      font-size: 0.95rem;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.35s ease;
+      display: none;
       z-index: 100;
-      white-space: nowrap;
     }
 
-    #toast.show {
-      opacity: 1;
-      transform: translateX(50%) translateY(0);
-    }
-
-    /* Hidden YouTube Player */
-    #yt-player-container {
+    #yt-box {
       position: fixed;
       width: 1px;
       height: 1px;
       opacity: 0;
-      pointer-events: none;
       overflow: hidden;
+      pointer-events: none;
       bottom: 0;
       right: 0;
-    }
-
-    .footer-note {
-      margin-top: 20px;
-      font-size: 0.88rem;
-      color: rgba(245, 223, 196, 0.78);
     }
   </style>
 </head>
 <body>
 
-  <!-- Background Henna Mandala SVG -->
-  <svg class="mandala-bg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-    <g fill="none" stroke="#e6c35c" stroke-width="1">
-      <circle cx="100" cy="100" r="92"/>
-      <circle cx="100" cy="100" r="72"/>
-      <circle cx="100" cy="100" r="46"/>
-      <circle cx="100" cy="100" r="20"/>
-      <path d="M100 8 Q122 50 100 92 Q78 50 100 8 Z"/>
-      <path d="M100 192 Q122 150 100 108 Q78 150 100 192 Z"/>
-      <path d="M8 100 Q50 122 92 100 Q50 78 8 100 Z"/>
-      <path d="M192 100 Q150 122 108 100 Q150 78 192 100 Z"/>
-      <path d="M35 35 Q78 58 92 92 Q58 78 35 35 Z"/>
-      <path d="M165 165 Q122 142 108 108 Q142 122 165 165 Z"/>
-      <path d="M165 35 Q142 78 108 92 Q122 58 165 35 Z"/>
-      <path d="M35 165 Q58 122 92 108 Q78 142 35 165 Z"/>
-    </g>
-  </svg>
-
-  <!-- Floating Particles -->
-  <canvas id="particles"></canvas>
-
-  <!-- Hidden YouTube Player -->
-  <div id="yt-player-container">
-    <div id="yt-player"></div>
-  </div>
+  <div id="yt-box"><div id="yt-player"></div></div>
 
   <div class="wrapper">
-    <!-- 1. Opening Screen -->
+    <!-- پەڕەی یەکەم -->
     <div class="card" id="cover-screen">
-      <div class="corner tl"></div>
-      <div class="corner tr"></div>
-      <div class="corner bl"></div>
-      <div class="corner br"></div>
-
       <div class="cover-badge">بانگهێشتنامەیەکی تایبەت</div>
-
-      <div class="wax-seal-wrap">
-        <div class="wax-ring"></div>
-        <div class="wax-seal">چ</div>
-      </div>
-
+      <div class="wax-seal">چ</div>
       <div class="cover-title">خەنەبەندانی چیمەن</div>
-
       <div class="cover-quote">
         بۆنی خەنە و ڕەنگی سوور، شەوێکی بێوێنەمان بۆ دەڕازێننەوە...<br>
         خۆشی ئێمە تەنیا بە ئامادەبوون و پێکەنینی ئێوە تەواو دەبێت.
       </div>
-
-      <button type="button" class="btn btn-gold" id="open-btn">
+      <button type="button" class="btn btn-gold" onclick="openCard()">
         ✨ کردنەوەی بانگهێشتنامە
       </button>
     </div>
 
-    <!-- 2. Main Invitation Card -->
+    <!-- پەڕەی دووەم (بانگهێشتنامەکە) -->
     <div class="card" id="main-invitation">
-      <div class="corner tl"></div>
-      <div class="corner tr"></div>
-      <div class="corner bl"></div>
-      <div class="corner br"></div>
-
       <div class="bismillah">بە ناوی خودای گەورە و میهرەبان</div>
       <div class="subtitle">بە خۆشحاڵی و ئاهەنگەوە بانگهێشتتان دەکەین بۆ شەوی خەنەبەندانی</div>
       <h1 class="bride-name">چیمەن</h1>
-
-      <div class="divider">❖</div>
+      <div class="divider">❖ ❖ ❖</div>
 
       <p class="poetic-text">
         لە شەوێکی پڕ لە نەخشی خەنە و ڕووناکی و شادییەکانی دڵدا،<br>
@@ -498,264 +269,116 @@
       </p>
 
       <div class="details-box">
-        <div class="detail-item">
-          <span>📅</span>
-          <span class="detail-label">ڕۆژ:</span>
-          <span>یەکشەممە</span>
-        </div>
-        <div class="detail-item">
-          <span>⏰</span>
-          <span class="detail-label">کاتژمێر:</span>
-          <span>6:00ی ئێوارە</span>
-        </div>
-        <div class="detail-item">
-          <span>🏡</span>
-          <span class="detail-label">شوێن:</span>
-          <span>ماڵی بووکەخان</span>
-        </div>
+        <div class="detail-item"><span class="detail-label">📅 ڕۆژ:</span> یەکشەممە</div>
+        <div class="detail-item"><span class="detail-label">⏰ کاتژمێر:</span> 6:00ی ئێوارە</div>
+        <div class="detail-item"><span class="detail-label">🏡 شوێن:</span> ماڵی بووکەخان</div>
       </div>
 
       <div class="dress-code">
         ✨ تکایە بە جلی هیندی یاخود کوردییەوە وەرن ✨
       </div>
 
-      <div class="actions">
-        <a
-          class="btn btn-gold"
-          href="https://www.google.com/maps?q=34.6422123,45.3470943"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          📍 کردنەوەی لۆکەیشن لەسەر نەخشە
-        </a>
-
-        <button type="button" class="btn btn-outline" id="rsvp-btn">
-          💛 دڵنیاکردنەوەی هاتن
-        </button>
-
-        <button type="button" class="btn btn-outline" id="copy-btn">
-          📋 کۆپیکردنی زانیارییەکانی بانگهێشتنامە
-        </button>
-      </div>
+      <a class="btn btn-gold" href="https://www.google.com/maps?q=34.6422123,45.3470943" target="_blank">
+        📍 کردنەوەی لۆکەیشن لەسەر نەخشە
+      </a>
+      <button type="button" class="btn btn-outline" onclick="showToast('زۆر سوپاس! بە خۆشحاڵییەوە چاوەڕێتانین ✨')">
+        💛 دڵنیاکردنەوەی هاتن
+      </button>
+      <button type="button" class="btn btn-outline" onclick="copyText()">
+        📋 کۆپیکردنی زانیارییەکان
+      </button>
 
       <div class="footer-note">بەخێربێن سەرچاوانمان</div>
     </div>
   </div>
 
-  <!-- Floating Music Button -->
-  <button type="button" class="music-bar" id="music-btn">
-    <span class="music-dot"></span>
-    <span id="music-text">لێدانی موزیک</span>
+  <button type="button" class="music-bar" id="music-btn" onclick="toggleMusic()">
+    🎵 وەستاندنی موزیک
   </button>
 
-  <!-- Toast -->
   <div id="toast"></div>
 
   <script>
-    // ---------- Core UI Events (Instant & Error-Free) ----------
-    const openBtn = document.getElementById('open-btn');
-    const coverScreen = document.getElementById('cover-screen');
-    const mainInvitation = document.getElementById('main-invitation');
-    const musicBtn = document.getElementById('music-btn');
-    const rsvpBtn = document.getElementById('rsvp-btn');
-    const copyBtn = document.getElementById('copy-btn');
+    var player = null;
+    var isPlaying = false;
+    var ready = false;
+    var opened = false;
+    var timer = null;
 
-    let userOpened = false;
-
-    openBtn.addEventListener('click', function () {
-      coverScreen.style.opacity = '0';
-      coverScreen.style.transform = 'scale(0.95)';
-      userOpened = true;
-
-      setTimeout(function () {
-        coverScreen.style.display = 'none';
-        mainInvitation.style.display = 'block';
-        musicBtn.style.display = 'inline-flex';
-        tryPlayMusic();
-      }, 380);
-    });
-
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      toast.textContent = message;
-      toast.classList.add('show');
-      setTimeout(function () {
-        toast.classList.remove('show');
-      }, 3200);
+    function openCard() {
+      document.getElementById('cover-screen').style.display = 'none';
+      document.getElementById('main-invitation').style.display = 'block';
+      document.getElementById('music-btn').style.display = 'block';
+      opened = true;
+      playMusic();
     }
 
-    rsvpBtn.addEventListener('click', function () {
-      showToast('زۆر سوپاس! بە خۆشحاڵییەوە چاوەڕێتانین ✨');
-    });
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      t.innerText = msg;
+      t.style.display = 'block';
+      setTimeout(function() { t.style.display = 'none'; }, 3000);
+    }
 
-    copyBtn.addEventListener('click', function () {
-      const text =
-`بانگهێشتنامەی خەنەبەندانی چیمەن ✨
-بە خۆشحاڵییەوە بانگهێشتتان دەکەین بۆ شەوی خەنەبەندان:
-📅 ڕۆژ: یەکشەممە
-⏰ کاتژمێر: 6:00ی ئێوارە
-🏡 شوێن: ماڵی بووکەخان
-👗 تێبینی: تکایە بە جلی هیندی یاخود کوردییەوە وەرن
-
-📍 لۆکەیشن لەسەر نەخشە:
-https://www.google.com/maps?q=34.6422123,45.3470943`;
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text)
-          .then(() => showToast('زانیارییەکان کۆپی کران! 📋'))
-          .catch(() => fallbackCopy(text));
-      } else {
-        fallbackCopy(text);
-      }
-    });
-
-    function fallbackCopy(text) {
-      const ta = document.createElement('textarea');
+    function copyText() {
+      var text = "بانگهێشتنامەی خەنەبەندانی چیمەن\nڕۆژ: یەکشەممە\nکاتژمێر: 6:00ی ئێوارە\nشوێن: ماڵی بووکەخان\nتێبینی: تکایە بە جلی هیندی یاخود کوردییەوە وەرن\nلۆکەیشن:\nhttps://www.google.com/maps?q=34.6422123,45.3470943";
+      var ta = document.createElement('textarea');
       ta.value = text;
       document.body.appendChild(ta);
       ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('زانیارییەکان کۆپی کران! 📋');
-      } catch (e) {
-        showToast('تکایە دەستییانە کۆپی بکە');
-      }
+      document.execCommand('copy');
       document.body.removeChild(ta);
+      showToast('زانیارییەکان کۆپی کران! 📋');
     }
 
-    // ---------- YouTube Music Setup (1:25 = 85s to 2:10 = 130s) ----------
-    let player = null;
-    let playerReady = false;
-    let isPlaying = false;
-    let loopInterval = null;
-    const START_TIME = 85;
-    const END_TIME = 130;
-
-    // Load YouTube API asynchronously so it never blocks UI
-    const tag = document.createElement('script');
-    tag.src = 'https://www.youtube.com/iframe_api';
-    document.head.appendChild(tag);
-
-    window.onYouTubeIframeAPIReady = function () {
-      try {
-        player = new YT.Player('yt-player', {
-          height: '1',
-          width: '1',
-          videoId: 'ZXFz2edKdVo',
-          playerVars: {
-            autoplay: 0,
-            controls: 0,
-            start: START_TIME,
-            end: END_TIME,
-            playsinline: 1,
-            rel: 0
-          },
-          events: {
-            onReady: function () {
-              playerReady = true;
-              if (userOpened) {
-                tryPlayMusic();
-              }
-            },
-            onStateChange: function (event) {
-              if (event.data === YT.PlayerState.ENDED && isPlaying) {
-                player.seekTo(START_TIME, true);
-                player.playVideo();
-              }
-            }
-          }
-        });
-      } catch (e) {
-        // Ignore if YouTube blocked
-      }
-    };
-
-    function tryPlayMusic() {
-      if (!playerReady || !player) return;
-      try {
-        player.seekTo(START_TIME, true);
-        player.playVideo();
-        isPlaying = true;
-        updateMusicUI();
-
-        if (loopInterval) clearInterval(loopInterval);
-        loopInterval = setInterval(function () {
-          if (player && isPlaying && typeof player.getCurrentTime === 'function') {
-            const current = player.getCurrentTime();
-            if (current >= END_TIME || current < START_TIME - 1) {
-              player.seekTo(START_TIME, true);
-            }
-          }
-        }, 500);
-      } catch (e) {}
+    function playMusic() {
+      if (!ready || !player) return;
+      player.seekTo(85, true);
+      player.playVideo();
+      isPlaying = true;
+      document.getElementById('music-btn').innerText = '⏸ وەستاندنی موزیک';
+      if (timer) clearInterval(timer);
+      timer = setInterval(function() {
+        if (isPlaying && player.getCurrentTime && player.getCurrentTime() >= 130) {
+          player.seekTo(85, true);
+        }
+      }, 600);
     }
 
-    musicBtn.addEventListener('click', function () {
-      if (!playerReady || !player) {
-        showToast('موزیک لە بارکردندایە، چرکەیەک چاوەڕێ بکە...');
+    function toggleMusic() {
+      if (!ready || !player) {
+        showToast('موزیک لە بارکردندایە...');
         return;
       }
       if (isPlaying) {
         player.pauseVideo();
         isPlaying = false;
+        document.getElementById('music-btn').innerText = '▶ لێدانی موزیک';
       } else {
         player.playVideo();
         isPlaying = true;
-      }
-      updateMusicUI();
-    });
-
-    function updateMusicUI() {
-      const text = document.getElementById('music-text');
-      if (isPlaying) {
-        musicBtn.classList.add('playing');
-        text.textContent = 'وەستاندنی موزیک';
-      } else {
-        musicBtn.classList.remove('playing');
-        text.textContent = 'لێدانی موزیک';
+        document.getElementById('music-btn').innerText = '⏸ وەستاندنی موزیک';
       }
     }
 
-    // ---------- Floating Gold Particles ----------
-    const canvas = document.getElementById('particles');
-    const ctx = canvas.getContext('2d');
-    let width, height, particles = [];
+    var s = document.createElement('script');
+    s.src = 'https://www.youtube.com/iframe_api';
+    document.body.appendChild(s);
 
-    function resize() {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resize);
-    resize();
-
-    for (let i = 0; i < 40; i++) {
-      particles.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: Math.random() * 2.2 + 0.8,
-        speedY: Math.random() * 0.5 + 0.2,
-        speedX: (Math.random() - 0.5) * 0.3,
-        alpha: Math.random() * 0.65 + 0.2
-      });
-    }
-
-    function animateParticles() {
-      ctx.clearRect(0, 0, width, height);
-      particles.forEach(function (p) {
-        p.y -= p.speedY;
-        p.x += p.speedX;
-        if (p.y < -10) {
-          p.y = height + 10;
-          p.x = Math.random() * width;
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('yt-player', {
+        height: '1',
+        width: '1',
+        videoId: 'ZXFz2edKdVo',
+        playerVars: { autoplay: 0, controls: 0, start: 85, end: 130, playsinline: 1 },
+        events: {
+          onReady: function() {
+            ready = true;
+            if (opened) playMusic();
+          }
         }
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(230, 195, 92, ${p.alpha})`;
-        ctx.fill();
       });
-      requestAnimationFrame(animateParticles);
     }
-    animateParticles();
   </script>
 </body>
 </html> 
