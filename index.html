@@ -8,8 +8,8 @@
   <style>
     :root {
       --gold: #e6c35c;
-      --gold-light: #fff0b8;
-      --cream: #fff8eb;
+      --gold-light: #fff2be;
+      --cream: #fff9ee;
     }
 
     * {
@@ -20,7 +20,7 @@
 
     body {
       font-family: 'Vazirmatn', 'Noto Naskh Arabic', Tahoma, sans-serif;
-      background: radial-gradient(circle at top, #5e0e1d 0%, #2a050b 55%, #120205 100%);
+      background: radial-gradient(circle at top, #681020 0%, #2d050c 55%, #130205 100%);
       color: var(--cream);
       min-height: 100vh;
       display: flex;
@@ -32,21 +32,50 @@
     .wrapper {
       width: 100%;
       max-width: 460px;
-      position: relative;
-      z-index: 2;
     }
 
-    .card {
-      background: linear-gradient(165deg, #520c17, #26060b);
+    /* زەرفی یەکەم */
+    .envelope-card {
+      background: linear-gradient(160deg, #5d0e1c, #29050c);
       border: 2px solid var(--gold);
-      border-radius: 26px;
-      padding: 36px 24px;
+      border-radius: 28px;
+      padding: 40px 24px 32px;
       text-align: center;
-      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.7), inset 0 0 0 5px rgba(230, 195, 92, 0.14);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.72), inset 0 0 0 6px rgba(230, 195, 92, 0.14);
       position: relative;
+      overflow: hidden;
     }
 
-    .cover-badge {
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 82px;
+      background: linear-gradient(180deg, rgba(230, 195, 92, 0.22), rgba(230, 195, 92, 0.03));
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 1px solid rgba(230, 195, 92, 0.35);
+      pointer-events: none;
+    }
+
+    .wax-seal {
+      width: 96px;
+      height: 96px;
+      margin: 24px auto 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff3c4, #c9962c 68%, #6b4909 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Noto Naskh Arabic', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #36060e;
+      border: 2.5px solid #fff8dc;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), 0 0 28px rgba(230, 195, 92, 0.45);
+    }
+
+    .env-tag {
       display: inline-block;
       font-size: 0.85rem;
       color: var(--gold-light);
@@ -54,40 +83,34 @@
       border: 1px solid rgba(230, 195, 92, 0.45);
       padding: 5px 16px;
       border-radius: 50px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
-    .wax-seal {
-      width: 92px;
-      height: 92px;
-      margin: 0 auto 18px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #fff0b8, #c7962c 68%, #6d4b0a 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .env-title {
       font-family: 'Noto Naskh Arabic', serif;
-      font-size: 2.4rem;
-      font-weight: 700;
-      color: #36060e;
-      border: 2px solid #fff7d6;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), 0 0 25px rgba(230, 195, 92, 0.4);
-    }
-
-    .cover-title {
-      font-family: 'Noto Naskh Arabic', serif;
-      font-size: 1.85rem;
+      font-size: 1.95rem;
       font-weight: 700;
       color: var(--gold-light);
       margin-bottom: 14px;
     }
 
-    .cover-quote {
+    .env-text {
       font-family: 'Noto Naskh Arabic', serif;
-      font-size: 1.15rem;
-      line-height: 2;
+      font-size: 1.14rem;
+      line-height: 2.05;
       color: var(--cream);
-      margin-bottom: 24px;
+      margin-bottom: 26px;
+    }
+
+    /* کارتە سەرەکییەکە */
+    .card {
+      display: none;
+      background: linear-gradient(165deg, #520c17, #26060b);
+      border: 2px solid var(--gold);
+      border-radius: 28px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.72), inset 0 0 0 5px rgba(230, 195, 92, 0.14);
     }
 
     .bismillah {
@@ -108,12 +131,12 @@
       font-size: 2.9rem;
       font-weight: 700;
       color: var(--gold);
-      margin: 4px 0 12px;
+      margin: 4px 0 10px;
     }
 
     .divider {
       color: var(--gold);
-      margin: 12px 0 16px;
+      margin: 10px 0 16px;
       font-size: 1.1rem;
     }
 
@@ -125,7 +148,7 @@
     }
 
     .details-box {
-      background: rgba(20, 3, 6, 0.6);
+      background: rgba(20, 3, 6, 0.62);
       border: 1px solid rgba(230, 195, 92, 0.4);
       border-radius: 18px;
       padding: 16px;
@@ -146,9 +169,9 @@
     }
 
     .dress-code {
-      background: rgba(230, 195, 92, 0.14);
-      border-top: 1px solid rgba(230, 195, 92, 0.4);
-      border-bottom: 1px solid rgba(230, 195, 92, 0.4);
+      background: rgba(230, 195, 92, 0.15);
+      border-top: 1px solid rgba(230, 195, 92, 0.42);
+      border-bottom: 1px solid rgba(230, 195, 92, 0.42);
       padding: 12px;
       margin: 16px 0 22px;
       font-size: 0.98rem;
@@ -186,28 +209,7 @@
       margin-top: 14px;
       font-size: 0.88rem;
       color: #f5dfc4;
-      opacity: 0.85;
-    }
-
-    #main-invitation {
-      display: none;
-    }
-
-    .music-bar {
-      display: none;
-      position: fixed;
-      bottom: 16px;
-      left: 16px;
-      z-index: 99;
-      background: #2a060c;
-      border: 1.5px solid var(--gold);
-      border-radius: 50px;
-      padding: 9px 16px;
-      color: var(--gold-light);
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
+      opacity: 0.88;
     }
 
     #toast {
@@ -223,40 +225,28 @@
       display: none;
       z-index: 100;
     }
-
-    #yt-box {
-      position: fixed;
-      width: 1px;
-      height: 1px;
-      opacity: 0;
-      overflow: hidden;
-      pointer-events: none;
-      bottom: 0;
-      right: 0;
-    }
   </style>
 </head>
 <body>
 
-  <div id="yt-box"><div id="yt-player"></div></div>
-
   <div class="wrapper">
-    <!-- پەڕەی یەکەم -->
-    <div class="card" id="cover-screen">
-      <div class="cover-badge">بانگهێشتنامەیەکی تایبەت</div>
+    <!-- ڕووکاری یەکەم: زەرفی بانگهێشتنامە -->
+    <div class="envelope-card" id="envelope-box">
+      <div class="envelope-flap"></div>
       <div class="wax-seal">چ</div>
-      <div class="cover-title">خەنەبەندانی چیمەن</div>
-      <div class="cover-quote">
-        بۆنی خەنە و ڕەنگی سوور، شەوێکی بێوێنەمان بۆ دەڕازێننەوە...<br>
-        خۆشی ئێمە تەنیا بە ئامادەبوون و پێکەنینی ئێوە تەواو دەبێت.
+      <div class="env-tag">زەرفی بانگهێشتنامەی تایبەت</div>
+      <div class="env-title">شەوی خەنەبەندانی چیمەن</div>
+      <div class="env-text">
+        بۆنی خەنە و ڕەنگی سوور، شەوێکی پڕ لە نەغمە و شادی دەکاتەوە...<br>
+        ئەم زەرفە بە خۆشەویستییەوە بۆ ئێوە مۆر کراوە؛ بیکەنەوە و پێکەوە شاد بین.
       </div>
-      <button type="button" class="btn btn-gold" onclick="openCard()">
-        ✨ کردنەوەی بانگهێشتنامە
+      <button type="button" class="btn btn-gold" onclick="document.getElementById('envelope-box').style.display='none'; document.getElementById('invitation-box').style.display='block';">
+        💌 کردنەوەی زەرف و بانگهێشتنامە
       </button>
     </div>
 
-    <!-- پەڕەی دووەم (بانگهێشتنامەکە) -->
-    <div class="card" id="main-invitation">
+    <!-- ڕووکاری دووەم: ناوەڕۆکی بانگهێشتنامە -->
+    <div class="card" id="invitation-box">
       <div class="bismillah">بە ناوی خودای گەورە و میهرەبان</div>
       <div class="subtitle">بە خۆشحاڵی و ئاهەنگەوە بانگهێشتتان دەکەین بۆ شەوی خەنەبەندانی</div>
       <h1 class="bride-name">چیمەن</h1>
@@ -278,13 +268,19 @@
         ✨ تکایە بە جلی هیندی یاخود کوردییەوە وەرن ✨
       </div>
 
-      <a class="btn btn-gold" href="https://www.google.com/maps?q=34.6422123,45.3470943" target="_blank">
+      <a class="btn btn-gold" href="https://www.google.com/maps?q=34.6422123,45.3470943" target="_blank" rel="noopener noreferrer">
         📍 کردنەوەی لۆکەیشن لەسەر نەخشە
       </a>
-      <button type="button" class="btn btn-outline" onclick="showToast('زۆر سوپاس! بە خۆشحاڵییەوە چاوەڕێتانین ✨')">
+
+      <a class="btn btn-outline" href="https://youtu.be/ZXFz2edKdVo?si=SkfxPzBNxFAD8EAl&t=85" target="_blank" rel="noopener noreferrer">
+        🎵 گۆرانی ئاهەنگ لە یوتیوب (لە 1:25 تا 2:10)
+      </a>
+
+      <button type="button" class="btn btn-outline" onclick="showMsg('زۆر سوپاس! بە خۆشحاڵییەوە چاوەڕێتانین ✨')">
         💛 دڵنیاکردنەوەی هاتن
       </button>
-      <button type="button" class="btn btn-outline" onclick="copyText()">
+
+      <button type="button" class="btn btn-outline" onclick="copyInfo()">
         📋 کۆپیکردنی زانیارییەکان
       </button>
 
@@ -292,92 +288,45 @@
     </div>
   </div>
 
-  <button type="button" class="music-bar" id="music-btn" onclick="toggleMusic()">
-    🎵 وەستاندنی موزیک
-  </button>
-
   <div id="toast"></div>
 
   <script>
-    var player = null;
-    var isPlaying = false;
-    var ready = false;
-    var opened = false;
-    var timer = null;
-
-    function openCard() {
-      document.getElementById('cover-screen').style.display = 'none';
-      document.getElementById('main-invitation').style.display = 'block';
-      document.getElementById('music-btn').style.display = 'block';
-      opened = true;
-      playMusic();
-    }
-
-    function showToast(msg) {
+    function showMsg(m) {
       var t = document.getElementById('toast');
-      t.innerText = msg;
+      t.textContent = m;
       t.style.display = 'block';
-      setTimeout(function() { t.style.display = 'none'; }, 3000);
+      setTimeout(function () { t.style.display = 'none'; }, 3000);
     }
 
-    function copyText() {
-      var text = "بانگهێشتنامەی خەنەبەندانی چیمەن\nڕۆژ: یەکشەممە\nکاتژمێر: 6:00ی ئێوارە\nشوێن: ماڵی بووکەخان\nتێبینی: تکایە بە جلی هیندی یاخود کوردییەوە وەرن\nلۆکەیشن:\nhttps://www.google.com/maps?q=34.6422123,45.3470943";
+    function copyInfo() {
+      var txt =
+        "بانگهێشتنامەی خەنەبەندانی چیمەن\n" +
+        "ڕۆژ: یەکشەممە\n" +
+        "کاتژمێر: 6:00ی ئێوارە\n" +
+        "شوێن: ماڵی بووکەخان\n" +
+        "تێبینی: تکایە بە جلی هیندی یاخود کوردییەوە وەرن\n" +
+        "لۆکەیشن:\nhttps://www.google.com/maps?q=34.6422123,45.3470943\n" +
+        "گۆرانی (1:25 - 2:10):\nhttps://youtu.be/ZXFz2edKdVo?si=SkfxPzBNxFAD8EAl&t=85";
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function () {
+          showMsg('زانیارییەکان کۆپی کران! 📋');
+        }).catch(function () {
+          fallback(txt);
+        });
+      } else {
+        fallback(txt);
+      }
+    }
+
+    function fallback(txt) {
       var ta = document.createElement('textarea');
-      ta.value = text;
+      ta.value = txt;
       document.body.appendChild(ta);
       ta.select();
       document.execCommand('copy');
       document.body.removeChild(ta);
-      showToast('زانیارییەکان کۆپی کران! 📋');
-    }
-
-    function playMusic() {
-      if (!ready || !player) return;
-      player.seekTo(85, true);
-      player.playVideo();
-      isPlaying = true;
-      document.getElementById('music-btn').innerText = '⏸ وەستاندنی موزیک';
-      if (timer) clearInterval(timer);
-      timer = setInterval(function() {
-        if (isPlaying && player.getCurrentTime && player.getCurrentTime() >= 130) {
-          player.seekTo(85, true);
-        }
-      }, 600);
-    }
-
-    function toggleMusic() {
-      if (!ready || !player) {
-        showToast('موزیک لە بارکردندایە...');
-        return;
-      }
-      if (isPlaying) {
-        player.pauseVideo();
-        isPlaying = false;
-        document.getElementById('music-btn').innerText = '▶ لێدانی موزیک';
-      } else {
-        player.playVideo();
-        isPlaying = true;
-        document.getElementById('music-btn').innerText = '⏸ وەستاندنی موزیک';
-      }
-    }
-
-    var s = document.createElement('script');
-    s.src = 'https://www.youtube.com/iframe_api';
-    document.body.appendChild(s);
-
-    function onYouTubeIframeAPIReady() {
-      player = new YT.Player('yt-player', {
-        height: '1',
-        width: '1',
-        videoId: 'ZXFz2edKdVo',
-        playerVars: { autoplay: 0, controls: 0, start: 85, end: 130, playsinline: 1 },
-        events: {
-          onReady: function() {
-            ready = true;
-            if (opened) playMusic();
-          }
-        }
-      });
+      showMsg('زانیارییەکان کۆپی کران! 📋');
     }
   </script>
 </body>
